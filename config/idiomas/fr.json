@@ -1471,5 +1471,13 @@
   "Clic o arrastra en la línea de la canción (o en la regla de compases) para mover la reproducción; esa parte se abre para editarla. Con la música parada, ▶ empieza desde ahí. Con «Seguir la reproducción» el editor cambia solo a la parte que suena.": "Clique ou fais glisser sur la ligne de la chanson (ou sur la règle des mesures) pour déplacer la lecture ; cette partie s'ouvre pour l'éditer. Musique arrêtée, ▶ démarre de là. Avec «Suivre la lecture», l'éditeur passe tout seul à la partie qui joue.",
   "Clic o arrastra para mover la línea de reproducción": "Clique ou fais glisser pour déplacer la tête de lecture",
   "Sonido al pasar el cursor por los botones": "Son au survol des boutons",
-  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "Dans cet onglet, les boutons ne font du bruit que quand tu appuies dessus, pour que tu restes attentif à la musique."
+  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "Dans cet onglet, les boutons ne font du bruit que quand tu appuies dessus, pour que tu restes attentif à la musique.",
+  "Barra lateral": "Barre latérale",
+  "Cómo se ve": "Apparence",
+  "Se abre con ☰": "S’ouvre avec ☰",
+  "Fija con nombres": "Fixe avec noms",
+  "Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.": "Icônes seulement. Ouvre-la ou ferme-la avec ☰ et elle reste comme tu la laisses.",
+  "Abrir la barra": "Ouvrir la barre",
+  "Cerrar la barra": "Fermer la barre",
+  "Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.": "Tu vois toujours chaque icône avec son nom en dessous. La petite flèche sur le bord l’ouvre en grand."
 }

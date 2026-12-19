@@ -322,6 +322,19 @@ function Imagen({ valores: servidor, poner }) {
       </div>
 
       <div className="tarjeta">
+        <h2>🧭 {t('Barra lateral')}</h2>
+        <div className="campo">
+          <span>{t('Cómo se ve')}</span>
+          <Interruptor encendido={v.barra_fija === 1} cambiar={(si) => cambiar({ barra_fija: si ? 1 : 0 })} no={t('Se abre con ☰')} si={t('Fija con nombres')} />
+          <small className="nota">
+            {v.barra_fija === 1
+              ? t('Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.')
+              : t('Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.')}
+          </small>
+        </div>
+      </div>
+
+      <div className="tarjeta">
         <h2>🔠 {t('Pantalla')}</h2>
         <Intensidad clave="texto" etiqueta={t('Tamaño del texto')} valores={v} cambiar={cambiar} min={80} max={130} />
         <small className="nota">{t('La pantalla completa y el tamaño de la ventana están en la pestaña Ventana.')}</small>

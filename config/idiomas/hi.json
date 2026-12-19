@@ -1471,5 +1471,13 @@
   "Clic o arrastra en la línea de la canción (o en la regla de compases) para mover la reproducción; esa parte se abre para editarla. Con la música parada, ▶ empieza desde ahí. Con «Seguir la reproducción» el editor cambia solo a la parte que suena.": "गाने की लाइन (या ताल की पट्टी) पर क्लिक करें या खींचें ताकि बजना वहाँ चला जाए; वह भाग संपादन के लिए खुल जाता है। संगीत रुका हो तो ▶ वहीं से शुरू होता है। «बजाने के साथ चलें» से संपादक अपने-आप बज रहे भाग पर जाता है।",
   "Clic o arrastra para mover la línea de reproducción": "प्लेहेड हिलाने के लिए क्लिक करें या खींचें",
   "Sonido al pasar el cursor por los botones": "बटनों पर कर्सर ले जाने पर आवाज़",
-  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "इस टैब में बटन सिर्फ़ दबाने पर आवाज़ करते हैं, ताकि तुम संगीत पर ध्यान दे सको।"
+  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "इस टैब में बटन सिर्फ़ दबाने पर आवाज़ करते हैं, ताकि तुम संगीत पर ध्यान दे सको।",
+  "Barra lateral": "साइडबार",
+  "Cómo se ve": "कैसा दिखे",
+  "Se abre con ☰": "☰ से खुले",
+  "Fija con nombres": "नामों के साथ स्थिर",
+  "Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.": "सिर्फ़ आइकन। ☰ से खोलो या बंद करो, जैसी छोड़ोगे वैसी ही रहेगी।",
+  "Abrir la barra": "साइडबार खोलें",
+  "Cerrar la barra": "साइडबार बंद करें",
+  "Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.": "हर आइकन के नीचे उसका नाम हमेशा दिखता है। किनारे के छोटे तीर से इसे बड़ा खोलो।"
 }

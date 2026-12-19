@@ -19,6 +19,8 @@ export const DEFECTO = {
   rodillos: 1,
   graficas: 1,
   mascota_viva: 1,
+  // Barra lateral: 0 = se abre con ☰ (de fábrica), 1 = fija con nombres.
+  barra_fija: 0,
 }
 
 function leer() {
@@ -70,6 +72,7 @@ export function fijarApariencia(cambios) {
   actual = { ...actual, ...cambios }
   localStorage.setItem('apariencia', JSON.stringify(actual))
   aplicarApariencia()
+  window.dispatchEvent(new Event('apariencia'))
 }
 
 export function restablecerApariencia() {

@@ -6,6 +6,7 @@ import Contador from '../Contador.jsx'
 import LlamaViva from './LlamaViva.jsx'
 import Icono from '../Icono.jsx'
 import { t } from '../idioma.js'
+import { apariencia, sinMovimiento } from '../apariencia.js'
 
 const SECCIONES = [
   ['inicio', 'Estudiar', 'inicio'],
@@ -21,13 +22,16 @@ const SECCIONES = [
 export default function Encabezado({ perfil, vista, setVista, enSesion, conectado, pedirSalir }) {
   const [silencio, setSilencio] = useState(estaSilenciado())
   const [sube, setSube] = useState(false)
-  // Al elegir una opción la barra se recoge sola y no estorba; vuelve a abrirse
-  // cuando el cursor sale de ella y regresa.
-  const [recogida, setRecogida] = useState(false)
-  const recoger = () => {
-    setRecogida(true)
-    if (document.activeElement?.closest?.('.lateral')) document.activeElement.blur()
-  }
+  // Barra lateral: de fábrica se abre y cierra con ☰ (y recuerda cómo la dejaste);
+  // en Ajustes → Imagen puede quedar fija con nombres. Nunca se abre sola.
+  const [fija, setFija] = useState(() => apariencia().barra_fija === 1)
+  const [abierta, setAbierta] = useState(() => localStorage.getItem('barra_abierta') === '1')
+  const [globo, setGlobo] = useState(null)
+  useEffect(() => {
+    const leer = () => setFija(apariencia().barra_fija === 1)
+    window.addEventListener('apariencia', leer)
+    return () => window.removeEventListener('apariencia', leer)
+  }, [])
   const monedasRef = useRef(null)
   const saldoAnterior = useRef(null)
 
@@ -56,37 +60,98 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
   }
 
   const conLateral = !enSesion && vista !== 'menu'
+  const estaAbierta = abierta
+  // Lo que ocupa la barra va en el body para que el contenido le deje espacio.
+  useEffect(() => {
+    document.body.classList.toggle('barra-fija', fija)
+    document.body.classList.toggle('barra-abierta', estaAbierta)
+  }, [fija, estaAbierta])
+
+  function alternarBarra() {
+    const nueva = !abierta
+    const app = document.querySelector('.app.con-lateral')
+    const partes = app ? [...app.querySelectorAll(':scope > header, :scope > main, :scope > .banda-linea-base')] : []
+    const antes = partes.map((el) => el.getBoundingClientRect().left)
+    // Se aplica ya (sin esperar a React) para medir dónde queda el contenido y deslizarlo.
+    document.body.classList.toggle('barra-abierta', nueva)
+    if (!sinMovimiento()) {
+      partes.forEach((el, i) => {
+        const dx = antes[i] - el.getBoundingClientRect().left
+        if (Math.abs(dx) < 1) return
+        el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], {
+          duration: nueva ? 380 : 280,
+          easing: nueva ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.5, 0, .75, 0)',
+        })
+      })
+    }
+    setAbierta(nueva)
+    setGlobo(null)
+    localStorage.setItem('barra_abierta', nueva ? '1' : '0')
+  }
+
+  function mostrarGlobo(e) {
+    const b = e.target.closest('button[data-nombre]')
+    if (!b || estaAbierta || fija) return setGlobo(null)
+    const r = b.getBoundingClientRect()
+    setGlobo({ texto: b.dataset.nombre, y: r.top + r.height / 2 })
+  }
   return (
     <>
       {/* La barra siempre existe y entra o sale deslizándose, para que el cambio
           entre sesión y menú no dé un salto. Escondida no se puede usar (inert). */}
       {(
         <aside
-          className={`lateral ${conLateral ? '' : 'escondida'} ${recogida ? 'recogida' : ''}`}
+          className={`lateral ${conLateral ? '' : 'escondida'} ${fija ? 'fija' : ''} ${estaAbierta ? 'abierta' : ''}`}
           inert={!conLateral}
           aria-hidden={!conLateral}
-          onMouseLeave={() => setRecogida(false)}
+          onPointerOver={mostrarGlobo}
+          onPointerLeave={() => setGlobo(null)}
         >
           <div className="lateral-dentro">
-          <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => { setVista('menu'); recoger() }}>
-            <span className="marca-mini" aria-hidden="true">E</span>
-            <span className="marca-carta"><Ondula texto="ENFÓCATE" retraso={110} /></span>
-          </button>
+          <div className="tope">
+            <button
+              className="boton-barra"
+              data-sfx="tab"
+              aria-expanded={estaAbierta}
+              title={estaAbierta ? t('Cerrar la barra') : t('Abrir la barra')}
+              onClick={alternarBarra}
+            >
+              <i />
+            </button>
+            <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
+              <span className="marca-carta"><Ondula texto="ENFÓCATE" retraso={110} /></span>
+            </button>
+            <button className="marca-fija" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
+              <span aria-hidden="true">E</span>
+            </button>
+          </div>
           <nav>
             {SECCIONES.map(([id, nombre, icono]) => (
-              <button key={id} data-sfx="tab" title={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => { setVista(id); recoger() }}>
+              <button key={id} data-sfx="tab" data-nombre={t(nombre)} aria-label={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => setVista(id)}>
                 <Icono nombre={icono} tamano={30} />
                 <span>{t(nombre)}</span>
               </button>
             ))}
           </nav>
-          <button className="boton-salir" data-sfx="tab" title={t('Salir')} onClick={pedirSalir}>
+          <button className="boton-salir" data-sfx="tab" data-nombre={t('Salir')} aria-label={t('Salir')} onClick={pedirSalir}>
             <Icono nombre="salir" tamano={30} />
             <span>{t('Salir')}</span>
           </button>
           </div>
         </aside>
       )}
+      <button
+        className={`pestana-barra ${conLateral ? '' : 'escondida'}`}
+        data-sfx="tab"
+        inert={!conLateral}
+        aria-expanded={estaAbierta}
+        aria-label={estaAbierta ? t('Cerrar la barra') : t('Abrir la barra')}
+        title={estaAbierta ? t('Cerrar la barra') : t('Abrir la barra')}
+        onClick={alternarBarra}
+      >
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {globo && conLateral && <div className="globo-barra" style={{ top: globo.y }}>{globo.texto}</div>}
       <header className="encabezado">
         {!conLateral && vista !== 'menu' && (
           <button
