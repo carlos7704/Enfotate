@@ -1,4 +1,6 @@
 import MetricasPlanear from './MetricasPlanear.jsx'
+import Historial from './Historial.jsx'
+import Icono from '../Icono.jsx'
 import { useEffect, useState } from 'react'
 import { obtener, reloj } from '../api.js'
 import { RodilloEntrada } from '../Rodillo.jsx'
@@ -113,11 +115,20 @@ const sinAviso = () => {}
 export default function Metricas() {
   const [dias, setDias] = useState(null)
   const [verTabla, setVerTabla] = useState(false)
+  const [verHistorial, setVerHistorial] = useState(false)
   const patrones = usePatrones()
   const [habitos] = useHabitos(sinAviso)
   useEffect(() => {
     obtener('/api/metricas').then(setDias).catch(() => setDias([]))
   }, [])
+  if (verHistorial) {
+    return (
+      <div className="metricas">
+        <button className="chico volver-metricas" onClick={() => setVerHistorial(false)}>← {t('Volver')}</button>
+        <Historial />
+      </div>
+    )
+  }
   if (!dias) return <p className="cargando">{t('Cargando…')}</p>
 
   const tot = totales(dias)
@@ -138,6 +149,9 @@ export default function Metricas() {
             📖 {t('Tu semana en historias')}
           </button>
           <button onClick={() => window.dispatchEvent(new CustomEvent('abrir-semana', { detail: { hace: 1 } }))}>{t('La semana pasada')}</button>
+          <button className="boton-historial" onClick={() => setVerHistorial(true)}>
+            <Icono nombre="historial" tamano={22} /> {t('Historial')}
+          </button>
         </div>
       </div>
       {!dias.length ? (

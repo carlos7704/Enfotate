@@ -13,6 +13,7 @@
 
 :root {
   --lateral: 17.5rem;
+  --lateral-mini: 88px;
   --fondo: #0f1a1f;
   --panel: #2b3c42;
   --panel-2: #1e2c31;
@@ -137,8 +138,8 @@ label { display: flex; flex-direction: column; gap: 8px; color: var(--suave); fo
 .app { min-height: 100vh; position: relative; isolation: isolate; }
 .app > header, .app > main, .app > .banda-linea-base { position: relative; z-index: 1; }
 main { max-width: min(1240px, 94vw); margin: 0 auto; padding: 18px 24px 60px; }
-.app.con-lateral > header, .app.con-lateral > main, .app.con-lateral > .banda-linea-base { margin-left: var(--lateral); }
-.app.con-lateral > main { max-width: none; padding-left: max(24px, calc((100vw - var(--lateral) - 1240px) / 2)); padding-right: max(24px, calc((100vw - var(--lateral) - 1240px) / 2)); }
+.app.con-lateral > header, .app.con-lateral > main, .app.con-lateral > .banda-linea-base { margin-left: var(--lateral-mini); }
+.app.con-lateral > main { max-width: none; padding-left: max(24px, calc((100vw - var(--lateral-mini) - 1440px) / 2)); padding-right: max(24px, calc((100vw - var(--lateral-mini) - 1440px) / 2)); }
 
 .lateral {
   position: fixed; inset: 0 auto 0 0; width: var(--lateral); z-index: 40;
@@ -147,6 +148,35 @@ main { max-width: min(1240px, 94vw); margin: 0 auto; padding: 18px 24px 60px; }
   padding: 22px 16px; background: color-mix(in srgb, var(--fondo) 92%, transparent);
   border-right: 2px solid var(--borde);
 }
+/* Minimizada: solo iconos. Al pasar el cursor (o al llegar con Tab) se abre por
+   encima del contenido, sin empujarlo. Los textos no se desvanecen: la barra los
+   va descubriendo al crecer (overflow hidden), así no parpadea en WebView2. */
+.lateral { width: var(--lateral-mini); overflow: hidden; transition: translate .5s var(--m-entra), opacity .35s, width .26s cubic-bezier(.55, 0, .7, .2), box-shadow .26s; }
+.lateral:hover, .lateral:has(:focus-visible) {
+  width: var(--lateral);
+  transition: translate .5s var(--m-entra), opacity .35s, width .42s cubic-bezier(.22, 1, .36, 1) .12s, box-shadow .42s .12s;
+  box-shadow: 4px 0 0 #0004, 18px 0 40px #0007;
+}
+.lateral nav button, .boton-salir { padding-left: 13px; padding-right: 13px; justify-content: flex-start; }
+.lateral nav button span, .boton-salir span { white-space: nowrap; transition: visibility 0s .26s, translate var(--m-in) var(--m-entra); }
+.lateral:not(:hover):not(:has(:focus-visible)) nav button span, .lateral:not(:hover):not(:has(:focus-visible)) .boton-salir span { visibility: hidden; }
+.lateral:hover nav button span, .lateral:has(:focus-visible) nav button span, .lateral:hover .boton-salir span, .lateral:has(:focus-visible) .boton-salir span { transition: visibility 0s, translate var(--m-in) var(--m-entra); }
+.lateral .marca { position: relative; align-self: flex-start; width: calc(var(--lateral) - 32px); min-height: 62px; padding: 4px 0 10px; display: grid; place-items: center; }
+.lateral .marca-mini {
+  position: absolute; left: 6px; top: 6px; width: calc(var(--lateral-mini) - 44px); height: 48px;
+  display: grid; place-items: center; isolation: isolate;
+  font-family: var(--pixel); font-size: 2.1rem; line-height: 1; color: var(--oro);
+  text-shadow: 0 3px 0 var(--oro-oscuro), 0 4px 0 #000a;
+}
+.lateral .marca-mini::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; rotate: -4deg; border-radius: 10px;
+  background: linear-gradient(180deg, #f2574b, #c23b31); border: 3px solid var(--contorno);
+  box-shadow: 0 4px 0 var(--contorno), inset 0 2px 0 #ffffff40;
+}
+.lateral .marca .marca-carta { visibility: hidden; }
+.lateral:hover .marca .marca-carta, .lateral:has(:focus-visible) .marca .marca-carta { visibility: visible; }
+.lateral:hover .marca-mini, .lateral:has(:focus-visible) .marca-mini { visibility: hidden; }
+
 .lateral.escondida { translate: -110% 0; opacity: 0; pointer-events: none; }
 .boton-salir {
   margin-top: auto; display: flex; align-items: center; gap: 16px; text-align: left;
@@ -982,7 +1012,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .lateral nav button.activo { --b-fondo: var(--rojo); --b-borde: var(--contorno); --b-sombra: var(--rojo-osc); --b-texto: #fff; box-shadow: 0 4px 0 var(--b-sombra); }
 .lateral nav button:hover:not(:disabled):not(.activo) { box-shadow: none; }
 .lateral nav button:hover:not(:disabled):not(.activo) span { translate: 3px 0; }
-.lateral nav button span { transition: translate var(--m-in) var(--m-entra); }
 .marca { --b-fondo: transparent; --b-borde: transparent; --b-sombra: transparent; padding: 4px 6px 10px; align-self: center; box-shadow: none; text-shadow: none; }
 .marca:hover:not(:disabled) { transform: none; box-shadow: none; filter: none; }
 .marca-carta {
@@ -1140,13 +1169,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   .articulos-sesion { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 1100px) {
-  :root { --lateral: 88px; }
-  .lateral { padding: 18px 10px; align-items: center; }
-  .lateral .marca-carta { font-size: 1.1rem; padding: 4px 6px; }
-  .lateral .marca { font-size: 1.1rem; padding: 0; }
-  .lateral nav button { justify-content: center; padding: 10px; }
-  .lateral nav button span, .boton-salir span { display: none; }
-  .app.con-lateral > header, .app.con-lateral > main, .app.con-lateral > .banda-linea-base { margin-left: var(--lateral); }
   .inicio { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
@@ -2224,6 +2246,8 @@ body.sin-movimiento *, body.sin-movimiento *::before, body.sin-movimiento *::aft
 .boton-historias { display: inline-flex; gap: 8px; align-items: center; }
 .metricas-cabeza { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
 .metricas-cabeza h1 { margin: 0; }
+.boton-historial { display: inline-flex; gap: 8px; align-items: center; }
+.volver-metricas { align-self: flex-start; margin-bottom: 12px; }
 
 /* Barra superior: pastillas del mismo alto que el botón de sonido y todo centrado.
    La letra pixel dibuja las cifras del rodillo bajas dentro de su celda; se suben en `em`

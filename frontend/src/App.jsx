@@ -15,7 +15,6 @@ import Resumen from './vistas/Resumen.jsx'
 import Tienda from './vistas/Tienda.jsx'
 import MiMascota from './vistas/MiMascota.jsx'
 import { recargarMascota } from './mascotas/estado.js'
-import Historial from './vistas/Historial.jsx'
 import Metricas from './vistas/Metricas.jsx'
 import Bloqueos from './vistas/Bloqueos.jsx'
 import Logros from './vistas/Logros.jsx'
@@ -266,8 +265,6 @@ export default function App() {
     contenido = <Tienda perfil={perfil} accion={accion} avisar={avisar} recargarPerfil={recargarPerfil} />
   } else if (vista === 'mascota') {
     contenido = <MiMascota irATienda={() => setVista('tienda')} avisar={avisar} recargarPerfil={recargarPerfil} />
-  } else if (vista === 'historial') {
-    contenido = <Historial />
   } else if (vista === 'metricas') {
     contenido = <Metricas />
   } else if (vista === 'logros') {
