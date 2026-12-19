@@ -1471,5 +1471,13 @@
   "Clic o arrastra en la línea de la canción (o en la regla de compases) para mover la reproducción; esa parte se abre para editarla. Con la música parada, ▶ empieza desde ahí. Con «Seguir la reproducción» el editor cambia solo a la parte que suena.": "Click or drag on the song line (or the bar ruler) to move playback; that part opens for editing. With the music stopped, ▶ starts from there. With «Follow playback» the editor switches to the part that's playing.",
   "Clic o arrastra para mover la línea de reproducción": "Click or drag to move the playhead",
   "Sonido al pasar el cursor por los botones": "Sound when hovering over buttons",
-  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "In this tab, buttons only make a sound when you press them, so you can focus on the music."
+  "En esta pestaña los botones solo suenan al presionarlos, para que pongas atención a la música.": "In this tab, buttons only make a sound when you press them, so you can focus on the music.",
+  "Barra lateral": "Sidebar",
+  "Cómo se ve": "How it looks",
+  "Se abre con ☰": "Opens with ☰",
+  "Fija con nombres": "Fixed with names",
+  "Siempre ves el icono con su nombre debajo. No se mueve nunca.": "You always see each icon with its name below. It never moves.",
+  "Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.": "Icons only. Open or close it with ☰ and it stays the way you leave it.",
+  "Abrir la barra": "Open the sidebar",
+  "Cerrar la barra": "Close the sidebar"
 }
