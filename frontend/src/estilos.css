@@ -174,10 +174,11 @@ body.barra-abierta { --lateral-ocupa: var(--lateral); }
 .lateral nav button, .boton-salir { padding-left: 11px; padding-right: 11px; justify-content: flex-start; }
 .lateral nav button span, .boton-salir span { white-space: nowrap; visibility: hidden; transition: visibility 0s .28s, translate var(--m-in) var(--m-entra); }
 .lateral:is(.abierta, .fija) :is(nav button, .boton-salir) span { visibility: visible; transition: visibility 0s, translate var(--m-in) var(--m-entra); }
-/* Cerrada, cada botón se recorta a un cuadrito alrededor del icono (la opción activa se
-   ve completa, no cortada) y al abrir se descubre entero. */
-.lateral :is(nav button, .boton-salir) { clip-path: inset(-3px calc(100% - 52px) -7px -3px round 10px); transition: transform .08s, box-shadow .08s, filter .12s, background .12s, border-color .12s, clip-path .28s cubic-bezier(.5, 0, .75, 0); }
-.lateral.abierta :is(nav button, .boton-salir) { clip-path: inset(-3px -3px -7px -3px round 10px); transition: transform .08s, box-shadow .08s, filter .12s, background .12s, border-color .12s, clip-path .38s cubic-bezier(.22, 1, .36, 1); }
+/* Cerrada, cada botón mide justo el cuadrito del icono (con su borde y sombra
+   completos). Al abrir pasa a ancho completo de golpe mientras la barra se desliza;
+   al cerrar espera a que la barra termine de cerrarse. */
+.lateral :is(nav button, .boton-salir) { width: 100%; overflow: hidden; transition: transform .08s, box-shadow .08s, filter .12s, background .12s, border-color .12s, width 0s; }
+.lateral:not(.abierta):not(.fija) :is(nav button, .boton-salir) { width: 52px; transition: transform .08s, box-shadow .08s, filter .12s, background .12s, border-color .12s, width 0s .28s; }
 
 /* Arriba: ☰ (cerrada) o ✕ + letrero (abierta). */
 .lateral .tope { display: flex; align-items: center; gap: 10px; min-height: 56px; margin-bottom: 4px; }
