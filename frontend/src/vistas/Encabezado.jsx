@@ -21,6 +21,13 @@ const SECCIONES = [
 export default function Encabezado({ perfil, vista, setVista, enSesion, conectado, pedirSalir }) {
   const [silencio, setSilencio] = useState(estaSilenciado())
   const [sube, setSube] = useState(false)
+  // Al elegir una opción la barra se recoge sola y no estorba; vuelve a abrirse
+  // cuando el cursor sale de ella y regresa.
+  const [recogida, setRecogida] = useState(false)
+  const recoger = () => {
+    setRecogida(true)
+    if (document.activeElement?.closest?.('.lateral')) document.activeElement.blur()
+  }
   const monedasRef = useRef(null)
   const saldoAnterior = useRef(null)
 
@@ -54,14 +61,20 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
       {/* La barra siempre existe y entra o sale deslizándose, para que el cambio
           entre sesión y menú no dé un salto. Escondida no se puede usar (inert). */}
       {(
-        <aside className={`lateral ${conLateral ? '' : 'escondida'}`} inert={!conLateral} aria-hidden={!conLateral}>
-          <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
+        <aside
+          className={`lateral ${conLateral ? '' : 'escondida'} ${recogida ? 'recogida' : ''}`}
+          inert={!conLateral}
+          aria-hidden={!conLateral}
+          onMouseLeave={() => setRecogida(false)}
+        >
+          <div className="lateral-dentro">
+          <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => { setVista('menu'); recoger() }}>
             <span className="marca-mini" aria-hidden="true">E</span>
             <span className="marca-carta"><Ondula texto="ENFÓCATE" retraso={110} /></span>
           </button>
           <nav>
             {SECCIONES.map(([id, nombre, icono]) => (
-              <button key={id} data-sfx="tab" title={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => setVista(id)}>
+              <button key={id} data-sfx="tab" title={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => { setVista(id); recoger() }}>
                 <Icono nombre={icono} tamano={30} />
                 <span>{t(nombre)}</span>
               </button>
@@ -71,6 +84,7 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
             <Icono nombre="salir" tamano={30} />
             <span>{t('Salir')}</span>
           </button>
+          </div>
         </aside>
       )}
       <header className="encabezado">
