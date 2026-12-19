@@ -11,7 +11,6 @@ const OPCIONES = [
   ['empezar', 'Empezar ya'],
   ['pendientes', 'Planear'],
   ['tienda', 'Tienda'],
-  ['historial', 'Historial'],
   ['metricas', 'Métricas'],
   ['logros', 'Logros'],
   ['bloqueos', 'Prohibidos'],

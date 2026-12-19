@@ -14,7 +14,6 @@ const SECCIONES = [
   ['mascota', 'Mascota', 'estrella'],
   ['tienda', 'Tienda', 'tienda'],
   ['metricas', 'Métricas', 'grafica'],
-  ['historial', 'Historial', 'historial'],
   ['bloqueos', 'Prohibidos', 'prohibido'],
   ['ajustes', 'Ajustes', 'engrane'],
 ]
@@ -57,17 +56,18 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
       {(
         <aside className={`lateral ${conLateral ? '' : 'escondida'}`} inert={!conLateral} aria-hidden={!conLateral}>
           <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
+            <span className="marca-mini" aria-hidden="true">E</span>
             <span className="marca-carta"><Ondula texto="ENFÓCATE" retraso={110} /></span>
           </button>
           <nav>
             {SECCIONES.map(([id, nombre, icono]) => (
-              <button key={id} data-sfx="tab" className={vista === id ? 'activo' : ''} onClick={() => setVista(id)}>
+              <button key={id} data-sfx="tab" title={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => setVista(id)}>
                 <Icono nombre={icono} tamano={30} />
                 <span>{t(nombre)}</span>
               </button>
             ))}
           </nav>
-          <button className="boton-salir" data-sfx="tab" onClick={pedirSalir}>
+          <button className="boton-salir" data-sfx="tab" title={t('Salir')} onClick={pedirSalir}>
             <Icono nombre="salir" tamano={30} />
             <span>{t('Salir')}</span>
           </button>
