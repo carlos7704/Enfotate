@@ -68,7 +68,7 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
   }, [fija, estaAbierta])
 
   // Fija con nombres: si un nombre no cabe bajo su icono (pasa en otros idiomas),
-  // se desliza suave de ida y vuelta para leerlo completo. Aquí se mide cuánto sobra.
+  // al pasar el cursor se desliza suave para leerlo completo. Aquí se mide cuánto sobra.
   useEffect(() => {
     if (!fija || !conLateral) return
     const medir = () => {
@@ -79,7 +79,7 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
         const sobra = Math.ceil(r.scrollWidth - (ancho - 6)) // 3 px de orilla a cada lado
         caja.classList.toggle('corre', corre)
         caja.style.setProperty('--corre', `${-sobra}px`)
-        caja.style.setProperty('--corre-dura', `${(5 + sobra / 12).toFixed(1)}s`)
+        caja.style.setProperty('--corre-dura', `${(0.5 + sobra / 40).toFixed(2)}s`)
       })
     }
     const tarde = () => setTimeout(medir, 450)
