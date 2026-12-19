@@ -121,9 +121,6 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
             <button className="marca" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
               <span className="marca-carta"><Ondula texto="ENFÓCATE" retraso={110} /></span>
             </button>
-            <button className="marca-fija" data-sfx="tab" title={t('Volver al menú principal')} onClick={() => setVista('menu')}>
-              <span aria-hidden="true">E</span>
-            </button>
           </div>
           <nav>
             {SECCIONES.map(([id, nombre, icono]) => (
@@ -140,17 +137,6 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
           </div>
         </aside>
       )}
-      <button
-        className={`pestana-barra ${conLateral ? '' : 'escondida'}`}
-        data-sfx="tab"
-        inert={!conLateral}
-        aria-expanded={estaAbierta}
-        aria-label={estaAbierta ? t('Cerrar la barra') : t('Abrir la barra')}
-        title={estaAbierta ? t('Cerrar la barra') : t('Abrir la barra')}
-        onClick={alternarBarra}
-      >
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
       {globo && conLateral && <div className="globo-barra" style={{ top: globo.y }}>{globo.texto}</div>}
       <header className="encabezado">
         {!conLateral && vista !== 'menu' && (
