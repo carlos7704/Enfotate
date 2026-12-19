@@ -67,6 +67,32 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
     document.body.classList.toggle('barra-abierta', estaAbierta)
   }, [fija, estaAbierta])
 
+  // Fija con nombres: si un nombre no cabe bajo su icono (pasa en otros idiomas),
+  // se desliza suave de ida y vuelta para leerlo completo. Aquí se mide cuánto sobra.
+  useEffect(() => {
+    if (!fija || !conLateral) return
+    const medir = () => {
+      document.querySelectorAll('.lateral .rotulo').forEach((r) => {
+        const caja = r.parentElement
+        const ancho = caja.getBoundingClientRect().width
+        const corre = r.scrollWidth > ancho + 1
+        const sobra = Math.ceil(r.scrollWidth - (ancho - 6)) // 3 px de orilla a cada lado
+        caja.classList.toggle('corre', corre)
+        caja.style.setProperty('--corre', `${-sobra}px`)
+        caja.style.setProperty('--corre-dura', `${(5 + sobra / 12).toFixed(1)}s`)
+      })
+    }
+    const tarde = () => setTimeout(medir, 450)
+    medir()
+    document.fonts?.ready.then(medir)
+    window.addEventListener('idioma', tarde)
+    window.addEventListener('resize', medir)
+    return () => {
+      window.removeEventListener('idioma', tarde)
+      window.removeEventListener('resize', medir)
+    }
+  }, [fija, conLateral, estaAbierta])
+
   function alternarBarra() {
     const nueva = !abierta
     const app = document.querySelector('.app.con-lateral')
@@ -126,13 +152,13 @@ export default function Encabezado({ perfil, vista, setVista, enSesion, conectad
             {SECCIONES.map(([id, nombre, icono]) => (
               <button key={id} data-sfx="tab" data-nombre={t(nombre)} aria-label={t(nombre)} className={vista === id ? 'activo' : ''} onClick={() => setVista(id)}>
                 <Icono nombre={icono} tamano={30} />
-                <span>{t(nombre)}</span>
+                <span><i className="rotulo">{t(nombre)}</i></span>
               </button>
             ))}
           </nav>
           <button className="boton-salir" data-sfx="tab" data-nombre={t('Salir')} aria-label={t('Salir')} onClick={pedirSalir}>
             <Icono nombre="salir" tamano={30} />
-            <span>{t('Salir')}</span>
+            <span><i className="rotulo">{t('Salir')}</i></span>
           </button>
           </div>
         </aside>
