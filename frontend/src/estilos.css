@@ -270,6 +270,9 @@ body.barra-abierta .pestana-barra svg { rotate: 180deg; }
 .lateral nav button.activo { --b-fondo: color-mix(in srgb, var(--azul) 12%, transparent); --b-borde: color-mix(in srgb, var(--azul) 70%, var(--borde)); --b-texto: var(--azul); }
 .lateral nav button .icono-svg { transition: transform .2s var(--rebote); }
 .lateral nav button:hover .icono-svg, .lateral nav button.activo .icono-svg { transform: scale(1.12) rotate(-4deg); }
+/* El icono queda centrado en el cuadrito de 52 px: (52 - 6 de borde - 30 de icono) / 2 = 8.
+   Abierta usa el mismo margen para que el icono no se mueva al abrir o cerrar. */
+.lateral:not(.fija) :is(nav button, .boton-salir) { padding-left: 8px; padding-right: 8px; }
 
 .marca {
   --b-sombra: #0000; --b-borde: transparent;
