@@ -328,7 +328,7 @@ function Imagen({ valores: servidor, poner }) {
           <Interruptor encendido={v.barra_fija === 1} cambiar={(si) => cambiar({ barra_fija: si ? 1 : 0 })} no={t('Se abre con ☰')} si={t('Fija con nombres')} />
           <small className="nota">
             {v.barra_fija === 1
-              ? t('Siempre ves el icono con su nombre debajo. No se mueve nunca.')
+              ? t('Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.')
               : t('Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.')}
           </small>
         </div>

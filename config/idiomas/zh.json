@@ -1476,8 +1476,8 @@
   "Cómo se ve": "显示方式",
   "Se abre con ☰": "用 ☰ 打开",
   "Fija con nombres": "固定并显示名称",
-  "Siempre ves el icono con su nombre debajo. No se mueve nunca.": "始终显示图标及其下方的名称，不会移动。",
   "Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.": "只显示图标。用 ☰ 打开或关闭，它会保持你离开时的样子。",
   "Abrir la barra": "打开侧边栏",
-  "Cerrar la barra": "关闭侧边栏"
+  "Cerrar la barra": "关闭侧边栏",
+  "Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.": "始终显示图标及其下方的名称。点击边缘的小箭头可以展开。"
 }

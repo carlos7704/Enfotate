@@ -1476,8 +1476,8 @@
   "Cómo se ve": "Apparence",
   "Se abre con ☰": "S’ouvre avec ☰",
   "Fija con nombres": "Fixe avec noms",
-  "Siempre ves el icono con su nombre debajo. No se mueve nunca.": "Tu vois toujours chaque icône avec son nom en dessous. Elle ne bouge jamais.",
   "Solo iconos. Ábrela o ciérrala con ☰ y se queda como la dejes.": "Icônes seulement. Ouvre-la ou ferme-la avec ☰ et elle reste comme tu la laisses.",
   "Abrir la barra": "Ouvrir la barre",
-  "Cerrar la barra": "Fermer la barre"
+  "Cerrar la barra": "Fermer la barre",
+  "Siempre ves el icono con su nombre debajo. Con la flechita de la orilla la abres grande.": "Tu vois toujours chaque icône avec son nom en dessous. La petite flèche sur le bord l’ouvre en grand."
 }
