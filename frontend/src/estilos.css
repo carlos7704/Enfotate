@@ -213,8 +213,9 @@ body.barra-abierta { --lateral-ocupa: var(--lateral); }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) span { font-size: .8rem; letter-spacing: 0; line-height: 1; translate: none !important; }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) .icono-svg { width: 28px; height: 28px; }
 .lateral .rotulo { font-style: normal; }
-/* Cada nombre cabe en su cuadrito; si no cabe (otros idiomas), se desliza suave de ida y
-   vuelta con pausas en cada orilla (Encabezado.jsx mide cuánto sobra en --corre). */
+/* Cada nombre cabe en su cuadrito; si no cabe (otros idiomas), solo al pasar el cursor
+   se desliza suave hasta el final y al quitarlo regresa (Encabezado.jsx mide --corre).
+   Quieto el resto del tiempo para no distraer. */
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) span { display: block; max-width: 100%; overflow: hidden; text-align: center; }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) .rotulo { display: inline-block; white-space: nowrap; }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) span.corre {
@@ -222,13 +223,11 @@ body.barra-abierta { --lateral-ocupa: var(--lateral); }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 3px, #000 calc(100% - 3px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 3px, #000 calc(100% - 3px), transparent);
 }
-.lateral.fija:not(.abierta) span.corre .rotulo { animation: rotulo-corre var(--corre-dura, 6s) cubic-bezier(.65, 0, .35, 1) infinite; }
-@keyframes rotulo-corre {
-  0%, 22% { transform: translateX(0); }
-  50%, 72% { transform: translateX(var(--corre)); }
-  100% { transform: translateX(0); }
+.lateral.fija:not(.abierta) span.corre .rotulo { transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.lateral.fija:not(.abierta) :is(nav button, .boton-salir):is(:hover, :focus-visible) span.corre .rotulo {
+  transform: translateX(var(--corre)); transition: transform var(--corre-dura, 1s) cubic-bezier(.65, 0, .35, 1) .2s;
 }
-body.sin-movimiento .lateral span.corre .rotulo { animation: none; }
+body.sin-movimiento .lateral span.corre .rotulo { transition: none !important; }
 
 /* Globito con el nombre cuando la barra está cerrada. */
 .globo-barra {
