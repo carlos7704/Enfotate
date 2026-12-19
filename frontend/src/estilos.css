@@ -200,26 +200,11 @@ body.barra-abierta { --lateral-ocupa: var(--lateral); }
 .lateral.abierta .tope .marca { visibility: visible; transition: visibility 0s; }
 .lateral .marca-mini { display: none; }
 
-/* Fija con nombres: sin ☰, la «E» arriba e icono con su nombre chiquito debajo. */
+/* Fija con nombres: ☰ arriba al centro e icono con su nombre chiquito debajo. */
 .lateral.fija:not(.abierta) .lateral-dentro { padding: 16px 10px; gap: 10px; }
-.lateral.fija:not(.abierta) .boton-barra, .lateral.fija:not(.abierta) .tope .marca { display: none; }
+.lateral.fija:not(.abierta) .tope .marca { display: none; }
 .lateral.fija:not(.abierta) .tope { justify-content: flex-start; }
-.lateral.fija:not(.abierta) .marca-fija { display: grid; }
-.marca-fija {
-  display: none; width: calc(var(--lateral-fija) - 20px); height: 52px; place-items: center; padding: 0;
-  --b-fondo: transparent; --b-borde: transparent; --b-sombra: transparent; box-shadow: none;
-}
-.marca-fija span {
-  position: relative; isolation: isolate; width: 48px; height: 44px; display: grid; place-items: center;
-  font-family: var(--pixel); font-size: 2rem; line-height: 1; color: var(--oro); text-shadow: 0 3px 0 var(--oro-oscuro), 0 4px 0 #000a;
-  transition: rotate .25s var(--rebote), scale .25s var(--rebote);
-}
-.marca-fija span::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; rotate: -4deg; border-radius: 10px;
-  background: linear-gradient(180deg, #f2574b, #c23b31); border: 3px solid var(--contorno);
-  box-shadow: 0 4px 0 var(--contorno), inset 0 2px 0 #ffffff40;
-}
-.marca-fija:hover:not(:disabled) span { rotate: 3deg; scale: 1.06; }
+.lateral.fija:not(.abierta) .boton-barra { margin-left: calc((var(--lateral-fija) - 20px - 46px) / 2); }
 .lateral.fija:not(.abierta) nav { gap: 2px; }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) {
   width: calc(var(--lateral-fija) - 20px); clip-path: none;
@@ -227,22 +212,6 @@ body.barra-abierta { --lateral-ocupa: var(--lateral); }
 }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) span { font-size: .8rem; letter-spacing: 0; line-height: 1; translate: none !important; }
 .lateral.fija:not(.abierta) :is(nav button, .boton-salir) .icono-svg { width: 28px; height: 28px; }
-
-/* Pestañita con flecha en la orilla de la barra: la abre y la cierra (también fija). */
-.pestana-barra {
-  position: fixed; z-index: 41; left: 0; top: 92px; width: 26px; height: 44px; padding: 0; display: grid; place-items: center;
-  transform: translateX(calc(var(--lateral-ocupa) - 4px));
-  transition: transform .28s cubic-bezier(.5, 0, .75, 0), translate .5s var(--m-entra), opacity .35s, background .12s;
-  --b-fondo: var(--panel-2); --b-borde: var(--contorno); --b-sombra: transparent;
-  border: 3px solid var(--contorno); border-left: none; border-radius: 0 10px 10px 0; box-shadow: 3px 3px 0 #0005;
-  color: var(--suave);
-}
-body.barra-abierta .pestana-barra { transition: transform .38s cubic-bezier(.22, 1, .36, 1), translate .5s var(--m-entra), opacity .35s, background .12s; }
-.pestana-barra:hover:not(:disabled) { --b-fondo: var(--panel); color: var(--texto); box-shadow: 3px 3px 0 #0005; transform: translateX(calc(var(--lateral-ocupa) - 4px)); }
-.pestana-barra:active:not(:disabled) { transform: translateX(calc(var(--lateral-ocupa) - 4px)) scale(.94); box-shadow: 1px 1px 0 #0005; }
-.pestana-barra svg { width: 12px; height: 12px; transition: rotate .35s var(--m-entra); }
-body.barra-abierta .pestana-barra svg { rotate: 180deg; }
-.pestana-barra.escondida { translate: calc(-1 * var(--lateral-ocupa) - 40px) 0; opacity: 0; pointer-events: none; }
 
 /* Globito con el nombre cuando la barra está cerrada. */
 .globo-barra {
